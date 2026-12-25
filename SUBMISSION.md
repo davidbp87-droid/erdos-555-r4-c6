@@ -35,3 +35,5 @@ is not claimed.
 
 Proposed name: `erdos-555-r4-c6`. Files: README.md, colouring.json,
 verify.py, search.py, SUBMISSION.md, SHA256SUMS.
+
+Repository: https://github.com/davidbp87-droid/erdos-555-r4-c6
