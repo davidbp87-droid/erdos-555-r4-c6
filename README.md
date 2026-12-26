@@ -1,4 +1,4 @@
-# Erdős Problem #555 — R_4(C_6) ≥ 17
+# Erdős Problem #555 — a 4-colouring of K_16 with no monochromatic C_6 (not a record)
 
 **Author:** David Balsa <davidbp87@gmail.com>
 **Consent:** yes. **AI disclosure:** this work was produced by Muse (Meta)
@@ -13,31 +13,28 @@ K_N contains a monochromatic cycle on exactly 2m vertices. The problem
 is open in general; this note does **not** solve it and claims no prize
 eligibility.
 
-**Result.** R_4(C_6) ≥ 17, witnessed by the explicit 4-colouring of
-K_16 in `colouring.json` with no monochromatic C_6.
+**Result (corrected 2026-12-26).** The explicit 4-colouring of K_16 in
+`colouring.json` has no monochromatic C_6, so it witnesses
+R_4(C_6) ≥ 17. **This does not improve the known record.** Radziszowski's
+*Small Ramsey Numbers* (Electronic Journal of Combinatorics, Dynamic
+Survey DS1, revision 18, April 2026, §6.3.2) already records
 
-## Context and novelty
+$$18 \le R_4(C_6) \le 20,$$
 
-General lower bounds recorded in Radziszowski's *Small Ramsey Numbers*
-(DS1.18, April 2026, §6.3.2), as summarized in the erdosproblemaday
-submission on #555 verified 2026-12-23, give for (k, m) = (4, 3):
+with the lower bound due to Sun, Yang, Jiang, Lin and Shi (Ars
+Combinatoria 84, 2007). The original version of this package wrongly
+claimed that the best previously recorded lower bound was 15 and that
+this colouring raised it to 17; that claim is withdrawn everywhere. The
+error came from reading only the general lower-bound formulas in §6.3.2
+(and a summary of them) instead of the specific value recorded there for
+(k, m) = (4, 3). A K_17 colouring would merely equal the known lower
+bound 18; a K_18 colouring would improve it to 19. Neither is claimed
+here: bounded searches for K_17 on 2026-12-26 did not find one (see
+`FOLLOWUP.md`), which says nothing about existence — a K_17 colouring
+exists by the known bound R_4(C_6) ≥ 18.
 
-- 2(k−1)(m−1)+2 = 14 (Sun–Yang–Xu–Li 2006);
-- (k+1)m−1 = 14 for even k (Dzido–Nowik–Szuca 2005);
-- that submission's Theorem A improves the first to
-  2(k−1)(m−1)+3 = 15, and its Theorem B gives 14 for this case.
-
-So the best previously recorded lower bound we found for R_4(C_6) is 15;
-the colouring here raises it to 17. (For comparison R_3(C_6) = 12 is
-classical.) Searches on 2026-12-25 (erdosproblems.com/555 status open;
-erdosproblemaday #555 submissions, including the 2026-12-23 verified
-general-bounds submission, whose examples list R_4(C_8) ≥ 23,
-R_4(C_12) ≥ 33, R_5(C_10) ≥ 38, R_6(C_12) ≥ 57 but not R_4(C_6);
-Zenodo/DataCite December 2026 records on #555, which concern
-affine-plane extensions for R_{2m}(C_{2m})) found no R_4(C_6) ≥ 17
-claim and no exact value. Historical priority is not claimed beyond
-these checks: a witness may exist in the literature or in Ramsey-number
-tables not indexed by the searches above.
+What remains is a valid, self-contained, independently verified explicit
+colouring, offered as a finite partial data point only.
 
 ## Method and verification
 
@@ -60,5 +57,6 @@ Clean-copy test: in a fresh directory with only `colouring.json` and
 - `verify.py` — independent brute-force verifier.
 - `search.py` — SAT search that found the witness (requires PySAT;
   usage: `python3 search.py 16 4 out.json`).
+- `FOLLOWUP.md` — correction note and the bounded K_17 search record.
 - `SUBMISSION.md` — submission text.
 - `SHA256SUMS` — checksums.

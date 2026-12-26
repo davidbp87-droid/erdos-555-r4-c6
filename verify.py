@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent verifier: the colouring in colouring.json is a 4-colouring
-of K_15 with no monochromatic C_6.  Brute force over all 6-vertex subsets
+of K_16 with no monochromatic C_6.  Brute force over all 6-vertex subsets
 and all distinct cycles on them.  Pure Python 3, no dependencies."""
 import itertools
 import json
